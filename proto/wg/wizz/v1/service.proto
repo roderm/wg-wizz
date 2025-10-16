@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package wg.wizz.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/empty.proto";
+import "wg/wizz/v1/network.proto";
+import "wg/wizz/v1/peer.proto";
+
+service WgWizz {
+  rpc GetNetworkNames(google.protobuf.Empty) returns (StringList);
+  rpc GetNetwork(NetworkRequest) returns (wg.wizz.v1.Network);
+
+  rpc SetNetwork(SetNetworkRequest) returns (wg.wizz.v1.Network);
+  rpc SetPeer(SetPeerRequest) returns (wg.wizz.v1.Peer);
+  //   rpc UpdatePeer(UpdatePeerRequest) returns (Network);
+  //   rpc RemovePeer(RemovePeerRequest) returns (Network);
+
+  //   rpc GetConfig(GetConfigRequest) returns (Config);
+}
+
+message SetNetworkRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 10
+    max_len: 63
+  }];
+  string cidr = 2;
+}
+
+message NetworkRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 10
+    max_len: 63
+  }];
+}
+
+message StringList {
+  repeated string names = 1;
+}
+
+message SetPeerRequest {
+  string network_name = 1;
+
+  string peer_name = 2;
+
+  wg.wizz.v1.Peer peer = 3;
+}

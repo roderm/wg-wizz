@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package wg.wizz.v1;
+
+import "wg/wizz/v1/peer.proto";
+
+message Network {
+  string name = 1;
+  string cidr = 2;
+  repeated wg.wizz.v1.Peer peers = 3;
+}

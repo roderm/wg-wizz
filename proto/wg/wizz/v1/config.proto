@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package wg.wizz.v1;
+
+import "wg/wizz/v1/interface.proto";
+import "wg/wizz/v1/network.proto";
+
+message Config {
+  wg.wizz.v1.Interface interface = 1;
+  wg.wizz.v1.Network networks = 2;
+}
